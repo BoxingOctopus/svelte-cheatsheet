@@ -15,7 +15,7 @@ export const shareImage = {
 
 /** The guides (LICENSE) and the code samples in them (LICENSE-MIT) have different licenses. */
 export const license = { name: 'CC BY-NC-SA 4.0', url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' };
-export const sampleLicense = { name: 'MIT', url: 'https://github.com/BoxingOctopus/svelte-cheatsheet/blob/main/LICENSE-MIT' };
+export const sampleLicense = { name: 'MIT', path: '/LICENSE-MIT.txt' } as const;
 
 /** Which part of the stack something belongs to. Sets the colour used for it across the site. */
 export type Layer = 'svelte' | 'kit' | 'flowbite' | 'stack';

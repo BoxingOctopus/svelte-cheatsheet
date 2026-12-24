@@ -66,7 +66,7 @@
 				</a>
 				<p>
 					These guides are licensed under <a href={license.url} target="_blank" rel="license noopener">{license.name}</a>.
-					<a href={sampleLicense.url} target="_blank" rel="noopener">Code samples: {sampleLicense.name}</a>
+					<a href={resolve(sampleLicense.path)} data-sveltekit-reload>Code samples: {sampleLicense.name}</a>
 				</p>
 			</div>
 			<p>
