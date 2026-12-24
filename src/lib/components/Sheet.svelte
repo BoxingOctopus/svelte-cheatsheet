@@ -60,7 +60,7 @@
 
 	<div class="wrap">
 		{#each sections as section (section.id)}
-			<section class="sheet" id={section.id}>
+			<section class="section" id={section.id}>
 				<h2>{section.title}</h2>
 				{#each section.blocks as block, i (i)}
 					{#if block.kind === 'html'}

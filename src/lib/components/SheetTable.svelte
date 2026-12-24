@@ -26,7 +26,7 @@
 					{#each row.cells as cell, i (i)}
 						<TableBodyCell>
 							{#if cell.copy}
-								<button class="copy" title="Copy" onclick={(e) => copy(cell.copy!, e)}>
+								<button class="cell-copy" title="Copy" onclick={(e) => copy(cell.copy!, e)}>
 									{@html cell.html}{#if copied === cell.copy}<span class="text-xs text-accent"> copied</span>{/if}
 								</button>
 							{:else}
@@ -41,17 +41,17 @@
 </div>
 
 <style>
-	.copy {
+	.cell-copy {
 		text-align: left;
 		cursor: copy;
 		border-radius: 4px;
 	}
-	.copy :global(code) {
+	.cell-copy :global(code) {
 		background: none;
 		padding: 0;
 		font-weight: 500;
 	}
-	.copy:hover :global(code) {
+	.cell-copy:hover :global(code) {
 		color: var(--accent);
 	}
 	/* Phones: stack each row instead of scrolling a wide table. */
