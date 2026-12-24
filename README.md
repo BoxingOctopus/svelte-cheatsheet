@@ -49,4 +49,4 @@ Import the repo in Vercel. It detects SvelteKit and needs no settings. The canon
 
 ## Credits
 
-A [Boxing Octopus Creative](https://boxingoctop.us) project. Unofficial, and not affiliated with or endorsed by the Svelte or Flowbite projects. The Svelte logo comes from [sveltejs/branding](https://github.com/sveltejs/branding) and the Flowbite Svelte logo from [themesberg/flowbite-svelte](https://github.com/themesberg/flowbite-svelte).
+[A Boxing Octopus Creative Project](https://boxingoctop.us). © 2026 Boxing Octopus Creative. Unofficial, and not affiliated with or endorsed by the Svelte or Flowbite projects. The Svelte logo comes from [sveltejs/branding](https://github.com/sveltejs/branding) and the Flowbite Svelte logo from [themesberg/flowbite-svelte](https://github.com/themesberg/flowbite-svelte).

@@ -64,7 +64,7 @@
 	<div class="wrap">
 		<Footer class="mt-16 rounded-none border-t border-rule bg-transparent px-0 py-6 text-sm text-muted shadow-none md:block md:px-0 md:py-6 dark:bg-transparent">
 			<p>
-				A <a href="https://boxingoctop.us" target="_blank" rel="noopener">Boxing Octopus Creative</a> project. © {year} Boxing Octopus Creative. All rights reserved.
+				<a href="https://boxingoctop.us" target="_blank" rel="noopener">A Boxing Octopus Creative Project</a>. © {year} Boxing Octopus Creative. All rights reserved.
 			</p>
 			<p class="mt-1">
 				Unofficial, and not affiliated with or endorsed by the Svelte or Flowbite projects. Their names and logos belong to them. Official docs:
