@@ -27,13 +27,13 @@
 </Banner>
 
 <div class="wrap">
-	<section class="sheet">
+	<section class="section">
 		<h2>Who Does What</h2>
 		<p class="text-muted">This is one ordinary page. The color beside each line shows where it comes from.</p>
 		<LayeredCode lines={data.lines} />
 	</section>
 
-	<section class="sheet">
+	<section class="section">
 		<h2>Find Your Page</h2>
 		<ul class="border-t border-rule">
 			{#each guides as { path, layer, title, text, find } (path)}
@@ -48,12 +48,12 @@
 		</ul>
 	</section>
 
-	<section class="sheet">
+	<section class="section">
 		<h2>Start a New App</h2>
 		<p class="text-muted">Run these, then put the four lines of CSS at the top of <code>src/app.css</code>. Add your own <code class="whitespace-nowrap">--color-primary-*</code> colors and you're ready to build.</p>
-		<div class="grid gap-[18px] lg:grid-cols-2">
-			<div class="overflow-hidden rounded-lg border border-rule"><CodeBlock {...data.setup} lang="bash" /></div>
-			<div class="overflow-hidden rounded-lg border border-rule"><CodeBlock {...data.css} lang="css" file="src/app.css" /></div>
+		<div class="cards">
+			<div class="card"><CodeBlock {...data.setup} lang="bash" /></div>
+			<div class="card"><CodeBlock {...data.css} lang="css" file="src/app.css" /></div>
 		</div>
 	</section>
 </div>

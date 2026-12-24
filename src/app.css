@@ -1,6 +1,8 @@
 /* Shared styles: Tailwind CSS v4 + Flowbite Svelte, dressed in Svelte's own type and colours. */
 @import 'tailwindcss';
 @plugin 'flowbite/plugin';
+/* The layout every cheat sheet site shares. In a layer, so Flowbite's utility classes override it. */
+@import './skeleton.css' layer(components);
 @source '../node_modules/flowbite-svelte/dist';
 
 @import '@fontsource/dm-serif-display/latin-400.css';
@@ -66,6 +68,16 @@
 }
 
 :root {
+	/* Shape and type, read by skeleton.css. The colours it reads are below. */
+	--radius: 8px;
+	--h1-font: 400 clamp(40px, 7vw, 72px)/1 var(--font-display);
+	--h1-track: 0em;
+	--h2-font: 400 28px/1.15 var(--font-display);
+	--brand-font: 400 19px/1 var(--font-display);
+	--focus: var(--accent);
+	--slab: var(--code-bg);
+	--slab-fg: var(--fg);
+
 	--bg: #f7f7fa;
 	--surface: #ffffff;
 	--fg: #21212b;
@@ -125,43 +137,31 @@
 @layer base {
 	html { scroll-behavior: smooth; }
 	body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
-	h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 7vw, 72px); line-height: 1; text-wrap: balance; }
-	h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; text-wrap: balance; }
-	h3 { font-weight: 600; font-size: 17px; line-height: 1.3; }
 	p { max-width: 70ch; }
 	a { color: var(--accent); text-underline-offset: 3px; }
 	a:not([class]) { text-decoration: underline; }
-	pre { tab-size: 2; }
 	code, kbd { font-family: var(--font-mono); font-size: 0.9em; }
 	:not(pre) > code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
 	strong, b { font-weight: 600; }
-	:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 	@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @layer components {
-	.wrap { max-width: 1180px; margin-inline: auto; padding-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px)); }
+	/* The current page is underlined in the colour of its part of the stack. */
+	.page-links a { --fill: var(--svelte); }
+	.page-links a[href$='/sveltekit'] { --fill: var(--kit); }
+	.page-links a[href$='/flowbite'] { --fill: var(--flowbite); }
+	.page-links a[aria-current] { border-color: var(--fill); }
 
-	/* Search bar and section links stick together (StickyBar.svelte). */
-	.sticky-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--rule); }
-	.toc { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; }
-	@media (max-width: 760px) {
-		.toc { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; }
-	}
-
-	section.sheet { padding-block: 48px 0; display: grid; gap: 18px; scroll-margin-top: calc(var(--sticky-h, 110px) - 24px); }
-	section.sheet > * { min-width: 0; }
+	/* A card can hold several files. Each one after the first starts with its own bar. */
+	.card .code + .card-head { border-top: 1px solid var(--rule); }
+	.card .code:not(:last-child) { flex-grow: 0; }
+	.code { tab-size: 2; }
 
 	/* Rendered Markdown */
 	.prose-bits { display: grid; gap: 8px; }
 	.prose-bits ul { list-style: disc; padding-left: 20px; display: grid; gap: 4px; max-width: 70ch; }
 	.prose-bits ol { list-style: decimal; padding-left: 20px; display: grid; gap: 4px; max-width: 70ch; }
-
-	/* Sample cards flow like newspaper columns, so short ones don't leave holes beside long ones. */
-	.cards { columns: 2; column-gap: 18px; }
-	.cards > * { break-inside: avoid; margin-bottom: 18px; }
-	.cards > .wide { column-span: all; }
-	@media (max-width: 900px) { .cards { columns: 1; } }
 
 	/* Syntax highlighting tokens (src/lib/server/highlight.ts) */
 	.tk-r { color: var(--tk-rune); font-weight: 500; }
@@ -197,5 +197,5 @@
 }
 
 @media print {
-	.sticky-bar, nav, .no-print { display: none !important; }
+	.sticky-bar, .site-header, .no-print { display: none !important; }
 }

@@ -8,10 +8,5 @@ export const theme: ThemeConfig = {
 	tableHeadCell: 'px-3.5 py-2.5 font-semibold',
 	tableBodyRow: 'border-rule dark:border-rule',
 	tableBodyCell: 'px-3.5 py-2.5 whitespace-normal font-normal align-top',
-	card: { base: 'max-w-none shadow-none' },
-	dropdown: 'z-50 border border-rule bg-surface shadow-md dark:border-rule dark:bg-surface',
-	dropdownItem: {
-		base: 'text-fg no-underline hover:bg-gray-100 dark:hover:bg-gray-700',
-		active: 'text-accent dark:text-accent no-underline bg-gray-100 dark:bg-gray-700'
-	}
+	card: { base: 'max-w-none shadow-none' }
 };
