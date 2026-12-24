@@ -13,8 +13,9 @@ export const shareImage = {
 	alt: 'The Svelte Stack Cheat Sheet: Svelte, SvelteKit and Flowbite Svelte'
 };
 
-/** What the content and code of this site are licensed under. Keep in step with LICENSE. */
+/** The guides (LICENSE) and the code samples in them (LICENSE-MIT) have different licenses. */
 export const license = { name: 'CC BY-NC-SA 4.0', url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' };
+export const sampleLicense = { name: 'MIT', url: 'https://github.com/BoxingOctopus/svelte-cheatsheet/blob/main/LICENSE-MIT' };
 
 /** Which part of the stack something belongs to. Sets the colour used for it across the site. */
 export type Layer = 'svelte' | 'kit' | 'flowbite' | 'stack';

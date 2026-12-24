@@ -6,7 +6,7 @@
 	import { Menu, X } from '@lucide/svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { theme } from '#lib/flowbite-theme.ts';
-	import { license, pages } from '#lib/site.ts';
+	import { license, pages, sampleLicense } from '#lib/site.ts';
 
 	let { children } = $props();
 	let menuOpen = $state(false);
@@ -66,10 +66,11 @@
 				</a>
 				<p>
 					These guides are licensed under <a href={license.url} target="_blank" rel="license noopener">{license.name}</a>.
+					<a href={sampleLicense.url} target="_blank" rel="noopener">Code samples: {sampleLicense.name}</a>
 				</p>
 			</div>
 			<p>
-				Unofficial, and not affiliated with or endorsed by the Svelte or Flowbite projects. Their names and logos belong to them, and aren’t covered by this license. Official docs:
+				Unofficial, and not affiliated with or endorsed by the Svelte or Flowbite projects. Their names and logos belong to them, and aren’t covered by these licenses. Official docs:
 				<a href="https://svelte.dev/docs" target="_blank" rel="noopener">svelte.dev</a> and
 				<a href="https://flowbite-svelte.com" target="_blank" rel="noopener">flowbite-svelte.com</a>.
 			</p>

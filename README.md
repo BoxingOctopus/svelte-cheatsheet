@@ -51,7 +51,13 @@ Import the repo in Vercel. It detects SvelteKit and needs no settings. The canon
 
 [![CC BY-NC-SA 4.0](static/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/). The full text is in [LICENSE](LICENSE). It doesn't cover the Svelte and Flowbite names and logos, which belong to their owners.
+| What | License |
+| --- | --- |
+| Code samples shown on the site: the code blocks in `src/lib/content`, the live demos in `src/lib/demos`, and the samples on the home page | [MIT](LICENSE-MIT) |
+| Everything else: text, diagrams, design and the site's own code | [CC BY-NC-SA 4.0](LICENSE) |
+| Svelte and Flowbite names and logos | Not covered. They belong to their owners. |
+
+A few samples are adapted from the [Svelte](https://github.com/sveltejs/svelte), [SvelteKit](https://github.com/sveltejs/kit) and [Flowbite Svelte](https://github.com/themesberg/flowbite-svelte) docs, which are also MIT and keep their own copyright.
 
 ## Credits
 

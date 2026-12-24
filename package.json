@@ -2,7 +2,7 @@
 	"name": "svelte-cheatsheet",
 	"private": true,
 	"version": "1.0.0",
-	"license": "CC-BY-NC-SA-4.0",
+	"license": "(CC-BY-NC-SA-4.0 AND MIT)",
 	"type": "module",
 	"imports": {
 		"#lib/*": "./src/lib/*"
