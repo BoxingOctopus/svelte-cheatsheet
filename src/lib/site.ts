@@ -13,6 +13,9 @@ export const shareImage = {
 	alt: 'The Svelte Stack Cheat Sheet: Svelte, SvelteKit and Flowbite Svelte'
 };
 
+/** What the content and code of this site are licensed under. Keep in step with LICENSE. */
+export const license = { name: 'CC BY-NC-SA 4.0', url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' };
+
 /** Which part of the stack something belongs to. Sets the colour used for it across the site. */
 export type Layer = 'svelte' | 'kit' | 'flowbite' | 'stack';
 

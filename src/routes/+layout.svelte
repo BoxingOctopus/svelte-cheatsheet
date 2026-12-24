@@ -1,20 +1,16 @@
 <script lang="ts">
 	import '../app.css';
-	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { asset, resolve } from '$app/paths';
 	import { ThemeProvider, Navbar, NavBrand, Button, Dropdown, DropdownItem, Footer } from 'flowbite-svelte';
 	import { Menu, X } from '@lucide/svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { theme } from '#lib/flowbite-theme.ts';
-	import { pages } from '#lib/site.ts';
+	import { license, pages } from '#lib/site.ts';
 
 	let { children } = $props();
 	let menuOpen = $state(false);
 
-	// Prerendered with the build year, then corrected in the browser so it's always the current year.
-	let year = $state(new Date().getFullYear());
-	onMount(() => (year = new Date().getFullYear()));
 
 	const links = pages.map((p) => ({ ...p, href: resolve(p.path) }));
 </script>
@@ -63,11 +59,17 @@
 
 	<div class="wrap">
 		<Footer class="mt-16 rounded-none border-t border-rule bg-transparent px-0 py-6 text-sm text-muted shadow-none md:block md:px-0 md:py-6 dark:bg-transparent">
+			<p><a href="https://boxingoctop.us" target="_blank" rel="noopener">A Boxing Octopus Creative Project</a></p>
+			<div class="my-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+				<a href={license.url} target="_blank" rel="license noopener" class="shrink-0">
+					<img src={asset('cc-by-nc-sa.svg')} alt="{license.name} license" width="120" height="42" />
+				</a>
+				<p>
+					These guides are licensed under <a href={license.url} target="_blank" rel="license noopener">{license.name}</a>.
+				</p>
+			</div>
 			<p>
-				<a href="https://boxingoctop.us" target="_blank" rel="noopener">A Boxing Octopus Creative Project</a>. © {year} Boxing Octopus Creative. All rights reserved.
-			</p>
-			<p class="mt-1">
-				Unofficial, and not affiliated with or endorsed by the Svelte or Flowbite projects. Their names and logos belong to them. Official docs:
+				Unofficial, and not affiliated with or endorsed by the Svelte or Flowbite projects. Their names and logos belong to them, and aren’t covered by this license. Official docs:
 				<a href="https://svelte.dev/docs" target="_blank" rel="noopener">svelte.dev</a> and
 				<a href="https://flowbite-svelte.com" target="_blank" rel="noopener">flowbite-svelte.com</a>.
 			</p>

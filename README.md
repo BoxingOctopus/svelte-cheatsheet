@@ -47,6 +47,12 @@ Each page is one Markdown file in `src/lib/content`. The site turns it into card
 
 Import the repo in Vercel. It detects SvelteKit and needs no settings. The canonical URL and share image use `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets for you.
 
+## License
+
+[![CC BY-NC-SA 4.0](static/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/). The full text is in [LICENSE](LICENSE). It doesn't cover the Svelte and Flowbite names and logos, which belong to their owners.
+
 ## Credits
 
-[A Boxing Octopus Creative Project](https://boxingoctop.us). © 2026 Boxing Octopus Creative. Unofficial, and not affiliated with or endorsed by the Svelte or Flowbite projects. The Svelte logo comes from [sveltejs/branding](https://github.com/sveltejs/branding) and the Flowbite Svelte logo from [themesberg/flowbite-svelte](https://github.com/themesberg/flowbite-svelte).
+[A Boxing Octopus Creative Project](https://boxingoctop.us). Unofficial, and not affiliated with or endorsed by the Svelte or Flowbite projects. The Svelte logo comes from [sveltejs/branding](https://github.com/sveltejs/branding) and the Flowbite Svelte logo from [themesberg/flowbite-svelte](https://github.com/themesberg/flowbite-svelte).
