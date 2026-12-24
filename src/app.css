@@ -1,0 +1,201 @@
+/* Shared styles: Tailwind CSS v4 + Flowbite Svelte, dressed in Svelte's own type and colours. */
+@import 'tailwindcss';
+@plugin 'flowbite/plugin';
+@source '../node_modules/flowbite-svelte/dist';
+
+@import '@fontsource/dm-serif-display/latin-400.css';
+@import '@fontsource/fira-sans/latin-400.css';
+@import '@fontsource/fira-sans/latin-500.css';
+@import '@fontsource/fira-sans/latin-600.css';
+@import '@fontsource/fira-mono/latin-400.css';
+@import '@fontsource/fira-mono/latin-500.css';
+
+/* Dark mode follows the site's theme toggle (data-theme on <html>), or the system setting
+   when no choice is saved. Flowbite's dark: classes use this too. */
+@custom-variant dark {
+	&:where([data-theme='dark'], [data-theme='dark'] *) {
+		@slot;
+	}
+	@media (prefers-color-scheme: dark) {
+		&:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+			@slot;
+		}
+	}
+}
+
+/* Flowbite builds every component from gray and primary, so remapping those two ramps restyles
+   all of it: gray becomes Svelte's cool slate, primary becomes Svelte orange. */
+@theme {
+	--font-sans: 'Fira Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'Fira Mono', ui-monospace, Menlo, Consolas, monospace;
+	--font-display: 'DM Serif Display', Georgia, serif;
+
+	--color-gray-50: #f7f7fa;
+	--color-gray-100: #ededf3;
+	--color-gray-200: #dcdce6;
+	--color-gray-300: #c3c3d1;
+	--color-gray-400: #a3a3b5;
+	--color-gray-500: #676778;
+	--color-gray-600: #4a4a5a;
+	--color-gray-700: #343442;
+	--color-gray-800: #21212b;
+	--color-gray-900: #17171f;
+	--color-gray-950: #101016;
+
+	--color-primary-50: #fff3ee;
+	--color-primary-100: #ffe3d8;
+	--color-primary-200: #ffc5b0;
+	--color-primary-300: #ff9e7d;
+	--color-primary-400: #ff7a4d;
+	--color-primary-500: #ff3e00;
+	--color-primary-600: #d63400;
+	--color-primary-700: #c22f00;
+	--color-primary-800: #9c2700;
+	--color-primary-900: #7a2003;
+}
+
+/* Theme-aware tokens as utilities: bg-page, bg-surface, text-fg, text-muted, border-rule, ... */
+@theme inline {
+	--color-page: var(--bg);
+	--color-surface: var(--surface);
+	--color-fg: var(--fg);
+	--color-muted: var(--muted);
+	--color-rule: var(--rule);
+	--color-accent: var(--accent);
+	--color-code: var(--code-bg);
+}
+
+:root {
+	--bg: #f7f7fa;
+	--surface: #ffffff;
+	--fg: #21212b;
+	--muted: #5a5a6b;
+	--rule: #dcdce6;
+	--code-bg: #f1f1f6;
+	--warn: #8a5300;
+	--warn-bg: #fff4dc;
+
+	/* One colour per part of the stack. The solid ones are the brand colours, for fills;
+	   the -ink ones are readable as text on the page. */
+	--svelte: #ff3e00;
+	--kit: #676778;
+	--flowbite: #1c64f2;
+	--svelte-ink: #c22f00;
+	--kit-ink: #55556a;
+	--flowbite-ink: #1a56db;
+	--accent: var(--svelte-ink);
+
+	--tk-rune: #c22f00;
+	--tk-keyword: #7b3fb8;
+	--tk-string: #2b7027;
+	--tk-function: #1a56db;
+	--tk-number: #a13d00;
+	--tk-tag: #17647e;
+	--tk-attr: #8a4a10;
+	--tk-punct: #65657a;
+	--tk-comment: #6a6a7b;
+	color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--bg: #17171f; --surface: #21212b; --fg: #ececf2; --muted: #a9a9ba; --rule: #393947; --code-bg: #1b1b24;
+		--warn: #f5c46b; --warn-bg: #2e2718;
+		--kit: #8b8ba3; --flowbite: #3f83f8; --svelte-ink: #ff7a4d; --kit-ink: #b9b9cc; --flowbite-ink: #76a9fa;
+		--tk-rune: #ff7a4d; --tk-keyword: #c9a0f5; --tk-string: #98d28d; --tk-function: #8bb6fb; --tk-number: #f5b07a;
+		--tk-tag: #7cc9e0; --tk-attr: #e6bb8a; --tk-punct: #9a9ab0; --tk-comment: #8e8ea2;
+		color-scheme: dark;
+	}
+}
+:root[data-theme='dark'] {
+	--bg: #17171f; --surface: #21212b; --fg: #ececf2; --muted: #a9a9ba; --rule: #393947; --code-bg: #1b1b24;
+	--warn: #f5c46b; --warn-bg: #2e2718;
+	--kit: #8b8ba3; --flowbite: #3f83f8; --svelte-ink: #ff7a4d; --kit-ink: #b9b9cc; --flowbite-ink: #76a9fa;
+	--tk-rune: #ff7a4d; --tk-keyword: #c9a0f5; --tk-string: #98d28d; --tk-function: #8bb6fb; --tk-number: #f5b07a;
+	--tk-tag: #7cc9e0; --tk-attr: #e6bb8a; --tk-punct: #9a9ab0; --tk-comment: #8e8ea2;
+	color-scheme: dark;
+}
+
+/* Set on a page or a card to colour it as one part of the stack. */
+[data-layer='svelte'] { --accent: var(--svelte-ink); --fill: var(--svelte); }
+[data-layer='kit'] { --accent: var(--kit-ink); --fill: var(--kit); }
+[data-layer='flowbite'] { --accent: var(--flowbite-ink); --fill: var(--flowbite); }
+[data-layer='stack'] { --accent: var(--svelte-ink); --fill: var(--svelte); }
+
+/* Element defaults. In a layer, so Flowbite's utility classes override them. */
+@layer base {
+	html { scroll-behavior: smooth; }
+	body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+	h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 7vw, 72px); line-height: 1; text-wrap: balance; }
+	h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; text-wrap: balance; }
+	h3 { font-weight: 600; font-size: 17px; line-height: 1.3; }
+	p { max-width: 70ch; }
+	a { color: var(--accent); text-underline-offset: 3px; }
+	a:not([class]) { text-decoration: underline; }
+	pre { tab-size: 2; }
+	code, kbd { font-family: var(--font-mono); font-size: 0.9em; }
+	:not(pre) > code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+	strong, b { font-weight: 600; }
+	:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+	@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+	.wrap { max-width: 1180px; margin-inline: auto; padding-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px)); }
+
+	/* Search bar and section links stick together (StickyBar.svelte). */
+	.sticky-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--rule); }
+	.toc { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 10px; }
+	@media (max-width: 760px) {
+		.toc { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; }
+	}
+
+	section.sheet { padding-block: 48px 0; display: grid; gap: 18px; scroll-margin-top: calc(var(--sticky-h, 110px) - 24px); }
+	section.sheet > * { min-width: 0; }
+
+	/* Rendered Markdown */
+	.prose-bits { display: grid; gap: 8px; }
+	.prose-bits ul { list-style: disc; padding-left: 20px; display: grid; gap: 4px; max-width: 70ch; }
+	.prose-bits ol { list-style: decimal; padding-left: 20px; display: grid; gap: 4px; max-width: 70ch; }
+
+	/* Sample cards flow like newspaper columns, so short ones don't leave holes beside long ones. */
+	.cards { columns: 2; column-gap: 18px; }
+	.cards > * { break-inside: avoid; margin-bottom: 18px; }
+	.cards > .wide { column-span: all; }
+	@media (max-width: 900px) { .cards { columns: 1; } }
+
+	/* Syntax highlighting tokens (src/lib/server/highlight.ts) */
+	.tk-r { color: var(--tk-rune); font-weight: 500; }
+	.tk-k { color: var(--tk-keyword); }
+	.tk-s { color: var(--tk-string); }
+	.tk-f { color: var(--tk-function); }
+	.tk-n { color: var(--tk-number); }
+	.tk-t { color: var(--tk-tag); }
+	.tk-a { color: var(--tk-attr); }
+	.tk-p { color: var(--tk-punct); }
+	.tk-c { color: var(--tk-comment); font-style: italic; }
+
+	/* Diagrams (src/lib/diagrams). Text and strokes come from the theme, so they work in both modes. */
+	.diagram { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); padding: 20px; }
+	.diagram figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); max-width: 70ch; }
+	.diagram .canvas { overflow-x: auto; }
+	.diagram svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+	.diagram svg text { fill: var(--fg); }
+	.diagram svg .mono { font-family: var(--font-mono); }
+	.diagram svg .sub { fill: var(--muted); }
+	.diagram svg .edge { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+	.diagram svg .box { fill: var(--bg); stroke: var(--rule); stroke-width: 1.5; }
+	.diagram svg .box.svelte { stroke: var(--svelte); }
+	.diagram svg .box.kit { stroke: var(--kit); }
+	.diagram svg .box.flowbite { stroke: var(--flowbite); }
+	.diagram svg .strong { font-weight: 600; }
+
+	/* The same boxes as plain HTML, for diagrams that need to wrap on a phone. */
+	.node { border: 1.5px solid var(--rule); border-radius: 6px; background: var(--bg); padding: 10px 12px; min-width: 0; }
+	.node[data-layer] { border-color: var(--fill); }
+	.node p { font-size: 14px; color: var(--muted); }
+	.node .name { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--fg); overflow-wrap: anywhere; }
+}
+
+@media print {
+	.sticky-bar, nav, .no-print { display: none !important; }
+}

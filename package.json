@@ -1,0 +1,41 @@
+{
+	"name": "svelte-cheatsheet",
+	"private": true,
+	"version": "1.0.0",
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "node --test tests/*.test.js"
+	},
+	"engines": {
+		"node": ">=22.17"
+	},
+	"devDependencies": {
+		"@fontsource/dm-serif-display": "^5.3.1",
+		"@fontsource/fira-mono": "^5.3.1",
+		"@fontsource/fira-sans": "^5.3.1",
+		"@lucide/svelte": "^1.96.0",
+		"@sveltejs/adapter-static": "^4.0.2",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^26.6.12",
+		"flowbite": "^5.0.0",
+		"flowbite-svelte": "^1.33.1",
+		"flowbite-svelte-icons": "^3.1.0",
+		"marked": "^18.4.4",
+		"shiki": "^4.8.2",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6"
+	}
+}
