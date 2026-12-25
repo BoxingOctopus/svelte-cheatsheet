@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import About from '#lib/components/About.svelte';
 	import Banner from '#lib/components/Banner.svelte';
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
 	import LayeredCode from '#lib/components/LayeredCode.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { about } from '#lib/about.ts';
 	import { siteName } from '#lib/site.ts';
 
 	let { data } = $props();
@@ -27,6 +29,11 @@
 </Banner>
 
 <div class="wrap">
+	<section class="section" id="what-and-why">
+		<h2>{about.title}</h2>
+		<About />
+	</section>
+
 	<section class="section">
 		<h2>Who Does What</h2>
 		<p class="text-muted">This is one ordinary page. The color beside each line shows where it comes from.</p>
